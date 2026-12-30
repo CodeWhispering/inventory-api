@@ -4,7 +4,7 @@
   "description": "API de controle de estoque por movimentações: saldo calculado (nunca editado), custo médio, estorno, contagem física, alerta de estoque mínimo, giro e integração com a API de produtos. Node.js e SQLite sem dependências de produção.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/dev.js",

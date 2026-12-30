@@ -2,7 +2,7 @@
 
 # Paiol — controle de estoque por movimentações
 
-[![Testes](https://github.com/NullVulp/inventory-api/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/inventory-api/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/inventory-api/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/inventory-api/actions/workflows/testes.yml)
 
 API REST de controle de estoque em Node.js com SQLite embutido. O saldo **nunca é editado**: ele é sempre a soma das entradas, saídas, ajustes de contagem e estornos. Cada movimento guarda o saldo e o valor do estoque depois dele, com **custo médio ponderado**. Isso dá a ficha do item (kardex), os alertas de estoque mínimo e o relatório de giro sem nenhum número "corrigido à mão".
 
