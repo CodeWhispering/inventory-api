@@ -1,0 +1,28 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "description": "API de controle de estoque por movimentações: saldo calculado (nunca editado), custo médio, estorno, contagem física, alerta de estoque mínimo, giro e integração com a API de produtos. Node.js e SQLite sem dependências de produção.",
+  "type": "module",
+  "private": true,
+  "author": "NullVulp",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/chivo": "^5.3.0",
+    "@fontsource/chivo-mono": "^5.3.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

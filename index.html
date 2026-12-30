@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Paiol: controle de estoque por movimentações, com custo médio, contagem física, alerta de mínimo e giro." />
+    <meta name="theme-color" content="#1c1b18" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Paiol — controle de estoque</title>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#estoque" aria-label="Paiol, início">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12 16 5l12 7v15H4z" /><path class="brand__door" d="M10 27v-9h12v9M10 22h12" /></svg>
+        Paiol
+      </a>
+      <dl class="kpis" id="kpis" aria-live="polite"></dl>
+      <div class="top__actions">
+        <button type="button" class="btn btn--in" id="new-in">+ Entrada</button>
+        <button type="button" class="btn btn--out" id="new-out">− Saída</button>
+        <button type="button" class="btn btn--ghost" id="open-count">Contagem</button>
+        <button type="button" class="btn btn--ghost" id="sync" hidden>Sincronizar catálogo</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Seções">
+      <a href="#estoque" data-tab="estoque">Estoque</a>
+      <a href="#movimentos" data-tab="movimentos">Movimentos</a>
+      <a href="#giro" data-tab="giro">Giro</a>
+      <span class="tabs__sync" id="sync-info"></span>
+    </nav>
+
+    <main id="main">
+      <section class="view" id="view-estoque" aria-labelledby="h-estoque">
+        <h1 class="visually-hidden" id="h-estoque">Estoque</h1>
+        <aside class="alerts" id="alerts" hidden></aside>
+        <div class="toolbar">
+          <label class="search"><span class="visually-hidden">Buscar itens</span><input id="item-search" type="search" placeholder="SKU, nome, código de barras ou local" autocomplete="off" /></label>
+          <div class="chips" id="status-filter" role="group" aria-label="Situação">
+            <button type="button" class="chip is-active" data-status="">Todos</button>
+            <button type="button" class="chip" data-status="out">Zerados</button>
+            <button type="button" class="chip" data-status="low">Abaixo do mínimo</button>
+            <button type="button" class="chip" data-status="over">Acima do máximo</button>
+          </div>
+          <label class="select"><span class="visually-hidden">Local</span><select id="location-filter"><option value="">Todos os locais</option></select></label>
+          <label class="select"><span class="visually-hidden">Ordenar</span>
+            <select id="item-sort">
+              <option value="status">Situação</option>
+              <option value="name">Nome</option>
+              <option value="sku">SKU</option>
+              <option value="balance_asc">Menor saldo</option>
+              <option value="value_desc">Maior valor</option>
+            </select>
+          </label>
+          <a class="link" id="export-stock" href="/api/export/stock.csv" download>Planilha</a>
+        </div>
+        <p class="summary" id="item-summary" aria-live="polite"></p>
+        <div class="table-wrap"><table class="bins" id="items"></table></div>
+        <nav class="pager" id="item-pager" aria-label="Páginas de itens"></nav>
+      </section>
+
+      <section class="view" id="view-movimentos" aria-labelledby="h-mov" hidden>
+        <h1 class="visually-hidden" id="h-mov">Movimentos</h1>
+        <form class="toolbar" id="mov-filters">
+          <label class="search"><span class="visually-hidden">Buscar item</span><input id="mov-search" type="search" placeholder="Item ou SKU" autocomplete="off" /></label>
+          <label class="select"><span class="visually-hidden">Tipo</span>
+            <select id="mov-kind">
+              <option value="">Todos os tipos</option>
+              <option value="in">Entradas</option>
+              <option value="out">Saídas</option>
+              <option value="adjust">Ajustes de contagem</option>
+              <option value="reversal">Estornos</option>
+            </select>
+          </label>
+          <label class="date">de <input type="date" id="mov-from" /></label>
+          <label class="date">até <input type="date" id="mov-to" /></label>
+          <a class="link" id="export-movements" href="/api/export/movements.csv" download>Planilha</a>
+        </form>
+        <p class="summary" id="mov-summary" aria-live="polite"></p>
+        <div class="table-wrap"><table class="ledger" id="movements"></table></div>
+        <nav class="pager" id="mov-pager" aria-label="Páginas de movimentos"></nav>
+      </section>
+
+      <section class="view" id="view-giro" aria-labelledby="h-giro" hidden>
+        <h1 class="visually-hidden" id="h-giro">Giro do estoque</h1>
+        <form class="toolbar" id="report-form">
+          <div class="chips" role="group" aria-label="Período">
+            <button type="button" class="chip" data-days="30">30 dias</button>
+            <button type="button" class="chip" data-days="90">90 dias</button>
+            <button type="button" class="chip" data-days="365">12 meses</button>
+          </div>
+          <label class="date">de <input type="date" id="rep-from" required /></label>
+          <label class="date">até <input type="date" id="rep-to" required /></label>
+          <button type="submit" class="btn btn--small">Ver</button>
+        </form>
+        <dl class="tiles" id="report-tiles"></dl>
+        <div class="table-wrap"><table class="turnover" id="report"></table></div>
+        <p class="footnote">Giro = consumo do período ÷ saldo médio (ponderado pelo tempo). Cobertura = dias que o saldo atual dura no ritmo de consumo do período. Consumo conta vendas, uso interno, perdas e devoluções ao fornecedor, descontando os estornos.</p>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" hidden aria-labelledby="drawer-title"></aside>
+    <dialog class="dialog" id="dialog"></dialog>
+    <dialog class="dialog dialog--key" id="key-dialog"></dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
